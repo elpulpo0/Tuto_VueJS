@@ -11,7 +11,7 @@ Ce dépôt contient un projet Vue.js de base pour une présentation sur Vue.js e
 1. **Cloner le dépôt** :
    ```bash
    git clone https://github.com/elpulpo0/Tuto_VueJS.git
-   cd mon-projet-vue
+   cd Tuto_VueJS
    ```
 2. **Installer les dépendances** :
    ```bash
