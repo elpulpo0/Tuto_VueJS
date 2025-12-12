@@ -16,7 +16,7 @@ Ce document fournit des solutions aux défis proposés dans le README pour perso
 #### 1. Mettre à jour `src/stores/reactionGame.js`
 Ajoutez une fonction `resetGame` pour réinitialiser `tentatives` et `bestTime`.
 
-```javascript
+```js
 function resetGame() {
     tentatives.value = 0;
     bestTime.value = null;
@@ -28,13 +28,13 @@ N'oubliez pas d'ajouter cette fonction dans le return.
 #### 2. Mettre à jour `src/App.vue`
 Ajoutez un bouton dans le template, en dessous de 'Tentatives' et 'Meilleurs temps' par exemple.
 
-```vue
+```js
 <button @click="store.resetGame" class="reset-button">Réinitialiser</button>
 ```
 
 Ajoutez également un peu de style.
 
-```vue
+```css
 .reset-button {
   padding: 10px 20px;
   font-size: 1rem;
@@ -71,9 +71,9 @@ Ajoutez également un peu de style.
 #### Mettre à jour `src/components/JeuReaction.vue`
 Ajoutez une propriété calculée (computed) `buttonColor` et mettez à jour le `:style` du bouton de manière dynamique.
 
-Dans la balise 'template' :
+Dans la balise 'template', modifiez :
 
-```vue
+```js
 <button
   v-if="showButton"
   @click="cliquer"
@@ -83,7 +83,7 @@ Dans la balise 'template' :
     Cliquez vite !
 </button>
 ```
-Dans la balise 'script' au même niveau que data et setup :
+Dans la balise 'script' au même niveau que data et setup, ajoutez :
 
 ```js
 computed: {
@@ -116,13 +116,13 @@ computed: {
 #### Mettre à jour `src/components/JeuReaction.vue`
 Ajoutez une propriété calculée`isFastReaction` comme dans l'exercice précédent, ajoutez également une classe dynamique `:class` et adaptez la méthode `cliquer`.
 
-Dans la balise 'template' :
+Dans la balise 'template', modifiez :
 
-```vue
+```js
 <p class="message" :class="{ success: isFastReaction }">{{ message }}</p>
 ```
 
-Dans la balise 'script'
+Dans la balise 'script', ajoutez :
 
 ```js
 computed: {
@@ -130,21 +130,24 @@ computed: {
       return this.message.includes('ms') && parseInt(this.message.match(/\d+/)[0]) < 450;
     }
   },
-methods: {
-  cliquer() {
+```
+
+et modifiez :
+
+```js
+cliquer() {
     const temps = Date.now() - this.startTime;
     this.message = temps < 450 ? `Incroyable ! ${temps} ms !` : `Temps de réaction : ${temps} ms !`;
     this.showButton = false;
     this.store.incrementtentatives();
     this.store.updateBestTime(temps);
   }
-}
 ```
 
 Dans la balise 'style'
 
-```js
-.message.success {
+```css
+.success {
   color: #2ecc71;
   font-weight: bold;
 }
